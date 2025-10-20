@@ -213,7 +213,7 @@ if vectorstore_key not in st.session_state:
         qa_chain = RetrievalQA.from_chain_type(
             llm=llm,
             chain_type="stuff",
-            retriever=vectorstore.as_retriever(search_kwargs={"k": 3})
+            retriever=vectorstore.as_retriever(search_kwargs={"k": 10})
         )
         
         st.session_state[vectorstore_key] = vectorstore
